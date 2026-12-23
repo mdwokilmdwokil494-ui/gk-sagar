@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GK सागर - भारत और विश्व का सामान्य ज्ञान, इतिहास, भूगोल, विज्ञान और प्रश्नोत्तरी आसान हिंदी में।">
+<title>GK सागर (GK Sagar) - सामान्य ज्ञान और क्विज़ हब</title>
+<style>
+:root{--primary:#1e3a8a;--secondary:#2563eb;--accent:#f59e0b;--bg:#f8fafc;--text:#1e293b}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Verdana,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);line-height:1.6}
+header{background:var(--primary);color:#fff;padding:1rem 5%;position:sticky;top:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.logo{font-size:1.5rem;font-weight:bold;color:var(--accent);text-decoration:none}
+nav{display:flex;gap:15px;flex-wrap:wrap;align-items:center}
+nav a{color:#fff;text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+.hero{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;text-align:center;padding:50px 20px}
+.hero h1{font-size:2rem;margin-bottom:10px}
+.hero p{max-width:700px;margin:0 auto 25px}
+.btn{display:inline-block;background:var(--accent);color:#000;padding:10px 22px;border-radius:5px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font-size:1rem}
+.btn.red{background:#dc2626;color:#fff;margin-left:8px;margin-top:8px}
+.container{max-width:1100px;margin:30px auto;padding:0 16px}
+section{margin-bottom:30px;background:#fff;padding:22px;border-radius:10px;box-shadow:0 4px 6px rgba(0,0,0,.05);scroll-margin-top:110px}
+h2{color:var(--primary);border-bottom:3px solid var(--accent);display:inline-block;padding-bottom:5px;margin-bottom:18px;font-size:1.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#f1f5f9;padding:18px;border-radius:8px;border-left:5px solid var(--secondary);overflow-wrap:anywhere}
+.tag{display:inline-block;background:var(--primary);color:#fff;font-size:.75rem;padding:3px 8px;border-radius:4px;margin-bottom:8px}
+.card h3{color:var(--primary);font-size:1.15rem;margin-bottom:8px}
+.card p{white-space:pre-line;font-size:.95rem;margin-bottom:12px}
+.card button{padding:6px 14px;border-radius:20px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;margin-right:8px}
+.card button.liked{background:#dbeafe;color:#1d4ed8;border-color:#3b82f6}
+form{display:flex;flex-direction:column;gap:12px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:6px;font-size:1rem}
+textarea{min-height:120px;resize:vertical}
+.note{background:#fffbeb;border-left:5px solid var(--accent);padding:14px;border-radius:5px;margin-bottom:15px;font-size:.95rem}
+footer{background:var(--primary);color:#fff;text-align:center;padding:30px 20px}
+footer p{margin-top:15px;color:#cbd5e1;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<a href="#home" class="logo">GK सागर</a>
+<nav>
+<a href="#home">होम</a>
+<a href="#posts">GK पोस्ट</a>
+<a href="#notes">मेरे नोट्स</a>
+<a href="#about">हमारे बारे में</a>
+<a href="#contact">संपर्क</a>
+</nav>
+</header>
+
+<div id="home" class="hero">
+<h1>GK सागर में आपका स्वागत है</h1>
+<p>भारत और विश्व का सामान्य ज्ञान, इतिहास, भूगोल, विज्ञान और महत्वपूर्ण प्रश्नोत्तरी एक ही जगह पर।</p>
+<a href="#posts" class="btn">📚 पोस्ट पढ़ें</a>
+<a href="https://www.youtube.com/@MdwokilMdwokil-u2s" target="_blank" rel="noopener" class="btn red">▶ YouTube पर फॉलो करें</a>
+</div>
+
+<div class="container">
+<section id="posts">
+<h2>📚 ताज़ा GK पोस्ट्स</h2>
+<div class="grid" id="postsBox"></div>
+</section>
+
+<section id="notes">
+<h2>✍️ मेरे GK नोट्स</h2>
+<div class="note">यहाँ लिखे नोट्स सिर्फ़ आपके इसी ब्राउज़र में सेव होते हैं। दूसरे लोग इन्हें नहीं देख सकते।</div>
+<form id="noteForm">
+<input id="nTitle" placeholder="शीर्षक" required>
+<select id="nCat">
+<option>सामान्य ज्ञान (GK)</option><option>इतिहास (History)</option><option>भूगोल (Geography)</option><option>विज्ञान (Science)</option><option>करंट अफेयर्स (Current Affairs)</option>
+</select>
+<textarea id="nText" placeholder="अपना नोट या प्रश्नोत्तरी लिखें..." required></textarea>
+<button class="btn" type="submit">नोट सेव करें</button>
+</form>
+<div class="grid" id="notesBox" style="margin-top:18px"></div>
+</section>
+
+<section id="about">
+<h2>ℹ️ हमारे बारे में</h2>
+<p><strong>GK सागर</strong> एक शैक्षिक प्लेटफ़ॉर्म है, जो SSC, Railway, UPSC, Banking जैसी प्रतियोगी परीक्षाओं की तैयारी करने वाले छात्रों के लिए बनाया गया है। हमारा उद्देश्य सरल भाषा में सामान्य ज्ञान, विज्ञान और इतिहास की जानकारी देना है।</p>
+</section>
+
+<section id="disclaimer">
+<h2>⚠️ अस्वीकरण</h2>
+<div class="note">यहाँ दी गई जानकारी केवल शैक्षिक उद्देश्य से है। हम इसे सटीक रखने का प्रयास करते हैं, फिर भी त्रुटि संभव है। किसी परीक्षा या आधिकारिक कार्य से पहले आधिकारिक स्रोत से पुष्टि ज़रूर करें।</div>
+</section>
+
+<section id="contact">
+<h2>📞 संपर्क करें</h2>
+<p style="margin-bottom:12px"><strong>ईमेल:</strong> <a href="mailto:mdwokilmdwokil494@gmail.com">mdwokilmdwokil494@gmail.com</a><br><strong>समय:</strong> सोमवार से शनिवार, सुबह 9 से शाम 6 बजे तक</p>
+<form id="contactForm">
+<input id="cName" placeholder="आपका नाम" required>
+<textarea id="cMsg" placeholder="अपना संदेश या सुझाव लिखें..." required></textarea>
+<button class="btn" type="submit">ईमेल से संदेश भेजें</button>
+</form>
+</section>
+</div>
+
+<footer>
+<a href="https://www.youtube.com/@MdwokilMdwokil-u2s" target="_blank" rel="noopener" class="btn red">▶ YouTube</a>
+<p>&copy; 2026 GK सागर (GK Sagar) | सर्वाधिकार सुरक्षित।</p>
+</footer>
+
+<script>
+const posts=[
+{id:'p1',category:'सामान्य ज्ञान (GK)',title:'भारत के बारे में 5 महत्वपूर्ण तथ्य',content:'1. क्षेत्रफल की दृष्टि से भारत विश्व का 7वाँ सबसे बड़ा देश है।\n2. भारत के राष्ट्रीय ध्वज का डिज़ाइन पिंगली वेंकैया के डिज़ाइन पर आधारित है।\n3. भारत में सबसे पहले सूर्योदय अरुणाचल प्रदेश में होता है।\n4. क्षेत्रफल के हिसाब से सबसे बड़ा राज्य राजस्थान है।\n5. भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।'},
+{id:'p2',category:'विज्ञान (Science)',title:'विज्ञान के प्रमुख प्रश्नोत्तर',content:'प्रश्न: मानव शरीर की सबसे बड़ी ग्रंथि?\nउत्तर: यकृत (Liver)\n\nप्रश्न: सूर्य के प्रकाश से कौन सा विटामिन मिलता है?\nउत्तर: विटामिन D\n\nप्रश्न: जल का रासायनिक सूत्र?\nउत्तर: H2O'}
+];
+function load(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let liked=load('gkLiked'),notes=load('gkNotes');
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function card(p){const c=el('div','','card');c.append(el('span',p.category,'tag'),el('h3',p.title),el('p',p.content));return c}
+function render(){
+const box=document.getElementById('postsBox');box.innerHTML='';
+posts.forEach(p=>{const c=card(p),on=liked.includes(p.id),b=el('button',on?'👍 पसंद किया':'👍 पसंद करें',on?'liked':'');
+b.onclick=()=>{liked=on?liked.filter(i=>i!==p.id):liked.concat(p.id);save('gkLiked',liked);render()};
+c.append(b);box.append(c)});
+const nb=document.getElementById('notesBox');nb.innerHTML='';
+notes.slice().reverse().forEach(n=>{const c=card(n),b=el('button','हटाएं');
+b.onclick=()=>{if(confirm('क्या आप यह नोट हटाना चाहते हैं?')){notes=notes.filter(x=>x.id!==n.id);save('gkNotes',notes);render()}};
+c.append(b);nb.append(c)});
+}
+document.getElementById('noteForm').onsubmit=function(e){e.preventDefault();
+notes.push({id:Date.now(),title:document.getElementById('nTitle').value,category:document.getElementById('nCat').value,content:document.getElementById('nText').value});
+save('gkNotes',notes);this.reset();render()};
+document.getElementById('contactForm').onsubmit=function(e){e.preventDefault();
+location.href='mailto:mdwokilmdwokil494@gmail.com?subject='+encodeURIComponent('GK सागर - '+document.getElementById('cName').value)+'&body='+encodeURIComponent(document.getElementById('cMsg').value)};
+render();
+</script>
+</body>
+</html>
