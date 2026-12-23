@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="DZjKY8AHgdExzww_RCIbCs41DkLWm7g__NqTY2mVQ60" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="GK सागर - इतिहास, विज्ञान और सामान्य ज्ञान के लेख आसान हिंदी में।">
-<title>GK सागर (GK Sagar) - सामान्य ज्ञान और इतिहास</title>
+<meta name="description" content="GK सागर - GK क्विज़, इतिहास, विज्ञान और सामान्य ज्ञान के लेख आसान हिंदी में।">
+<title>GK सागर (GK Sagar) - GK क्विज़ और सामान्य ज्ञान</title>
 <style>
 :root{--primary:#134e4a;--secondary:#0d9488;--accent:#fb923c;--bg:#f0fdfa;--text:#1f2937}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Verdana,sans-serif}
@@ -18,10 +18,18 @@ nav a{color:#fff;text-decoration:none;font-size:.95rem}
 .hero{background:linear-gradient(135deg,#115e59,#0d9488 60%,#22d3ee);color:#fff;text-align:center;padding:50px 20px}
 .hero h1{font-size:2rem;margin-bottom:10px}
 .hero p{max-width:700px;margin:0 auto 20px}
-.btn{display:inline-block;background:var(--accent);color:#431407;padding:10px 24px;border-radius:30px;text-decoration:none;font-weight:bold}
+.btn{display:inline-block;background:var(--accent);color:#431407;padding:10px 24px;border-radius:30px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font-size:1rem}
 .container{max-width:850px;margin:30px auto;padding:0 14px}
 section{margin-bottom:28px;background:#fff;padding:20px;border-radius:16px;box-shadow:0 6px 18px rgba(19,78,74,.08);scroll-margin-top:110px}
 h2{color:var(--primary);border-bottom:3px solid var(--accent);display:inline-block;padding-bottom:5px;margin-bottom:18px;font-size:1.4rem}
+.q{background:linear-gradient(160deg,#f0fdfa,#ecfeff);border-radius:12px;padding:16px;margin-bottom:16px}
+.q h3{font-size:1.05rem;color:var(--primary);margin-bottom:10px}
+.q button{display:block;width:100%;text-align:left;padding:11px 14px;margin-bottom:8px;border:2px solid #99f6e4;border-radius:10px;background:#fff;color:var(--text);font-size:1rem;cursor:pointer}
+.q button:disabled{cursor:default}
+.q button.right{background:#dcfce7;border-color:#16a34a;font-weight:bold}
+.q button.wrong{background:#fee2e2;border-color:#dc2626}
+.result{font-weight:bold}
+#score{text-align:center;font-size:1.15rem;font-weight:bold;color:var(--primary);margin-bottom:14px}
 article{background:linear-gradient(160deg,#f0fdfa,#ecfeff);padding:18px;border-radius:12px;border-left:5px solid var(--secondary);margin-bottom:20px;overflow-wrap:anywhere}
 .tag{display:inline-block;background:var(--secondary);color:#fff;font-size:.75rem;padding:3px 10px;border-radius:20px}
 article h3{color:var(--primary);font-size:1.25rem;margin:10px 0}
@@ -42,6 +50,7 @@ footer p{color:#99f6e4;font-size:.9rem}
 <a href="#home" class="logo">GK सागर</a>
 <nav>
 <a href="#home">होम</a>
+<a href="#quiz">क्विज़</a>
 <a href="#posts">लेख</a>
 <a href="#about">About</a>
 <a href="#contact">Contact</a>
@@ -50,11 +59,19 @@ footer p{color:#99f6e4;font-size:.9rem}
 
 <div id="home" class="hero">
 <h1>GK सागर में आपका स्वागत है</h1>
-<p>इतिहास, विज्ञान और सामान्य ज्ञान के लेख आसान हिंदी में।</p>
-<a href="#posts" class="btn">📚 लेख पढ़ें</a>
+<p>GK क्विज़ खेलें और इतिहास, विज्ञान के लेख आसान हिंदी में पढ़ें।</p>
+<a href="#quiz" class="btn">🎯 क्विज़ खेलें</a>
 </div>
 
 <div class="container">
+<section id="quiz">
+<h2>🎯 GK क्विज़</h2>
+<p style="margin-bottom:12px">हर सवाल का एक सही जवाब चुनिए।</p>
+<div id="quizBox"></div>
+<div id="score"></div>
+<div style="text-align:center"><button class="btn" id="again">🔄 दोबारा खेलें</button></div>
+</section>
+
 <section id="posts">
 <h2>📚 ताज़ा GK लेख</h2>
 
@@ -133,5 +150,41 @@ footer p{color:#99f6e4;font-size:.9rem}
 </div>
 <p>&copy; 2026 GK Sagar. All rights reserved.</p>
 </footer>
+
+<script>
+// हर सवाल: [सवाल, 4 विकल्प, सही विकल्प का क्रमांक (0 से)]
+const quiz=[
+['रानी लक्ष्मीबाई किस रियासत की रानी थीं?',['दिल्ली','झाँसी','कानपुर','लखनऊ'],1],
+['1857 में 10 मई को सिपाहियों का विद्रोह कहाँ से शुरू हुआ?',['मेरठ','पटना','आगरा','ग्वालियर'],0],
+['भारत का संविधान कब लागू हुआ?',['15 अगस्त 1947','26 नवंबर 1949','26 जनवरी 1950','2 अक्टूबर 1950'],2],
+['क्षेत्रफल के हिसाब से भारत का सबसे बड़ा राज्य कौन सा है?',['मध्य प्रदेश','महाराष्ट्र','उत्तर प्रदेश','राजस्थान'],3],
+['मानव शरीर की सबसे बड़ी ग्रंथि कौन सी है?',['अग्न्याशय','यकृत (Liver)','थायरॉइड','पीयूष ग्रंथि'],1],
+['भारत का राष्ट्रगान किसने लिखा?',['रवीन्द्रनाथ टैगोर','बंकिमचंद्र चटर्जी','सरोजिनी नायडू','प्रेमचंद'],0],
+['भारत के पहले प्रधानमंत्री कौन थे?',['सरदार पटेल','डॉ. राजेंद्र प्रसाद','जवाहरलाल नेहरू','महात्मा गांधी'],2],
+['WHO ने कोविड-19 को महामारी कब घोषित किया?',['30 जनवरी 2020','11 मार्च 2020','25 मार्च 2020','1 अप्रैल 2020'],1],
+['अटल सुरंग किस राज्य में है?',['उत्तराखंड','सिक्किम','अरुणाचल प्रदेश','हिमाचल प्रदेश'],3],
+['क्षुद्रग्रह अपोफिस पृथ्वी के सबसे पास किस साल आएगा?',['2027','2029','2035','2040'],1]
+];
+const box=document.getElementById('quizBox'),scoreBox=document.getElementById('score');
+function start(){
+let done=0,score=0;box.innerHTML='';scoreBox.textContent='';
+quiz.forEach(([question,options,correct],n)=>{
+const d=document.createElement('div');d.className='q';
+const h=document.createElement('h3');h.textContent=(n+1)+'. '+question;d.append(h);
+const msg=document.createElement('div');msg.className='result';
+const buttons=options.map((text,i)=>{
+const b=document.createElement('button');b.textContent=['A','B','C','D'][i]+') '+text;
+b.onclick=()=>{
+buttons.forEach(x=>x.disabled=true);
+buttons[correct].classList.add('right');
+if(i===correct){score++;msg.textContent='✅ सही जवाब!'}else{b.classList.add('wrong');msg.textContent='❌ गलत। सही जवाब: '+options[correct]}
+done++;scoreBox.textContent='आपका स्कोर: '+score+' / '+done;
+};
+d.append(b);return b});
+d.append(msg);box.append(d)});
+}
+document.getElementById('again').onclick=()=>{start();document.getElementById('quiz').scrollIntoView()};
+start();
+</script>
 </body>
 </html>
